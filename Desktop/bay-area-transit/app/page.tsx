@@ -3,31 +3,19 @@
 import { useState } from "react";
 import { StatusCard } from "./components/StatusCard";
 import { Charts } from "./components/Charts";
-import { ThemeToggle } from "./components/ThemeToggle";
 import { SearchBar } from "./components/SearchBar";
-import { StationDetail } from "./components/StationDetail";
+import { ThemeToggle } from "./components/ThemeToggle";
 import { useTransitData } from "./hooks/useTransitData";
 import { motion } from "framer-motion";
 
 export default function Home() {
   const { data, isLoading } = useTransitData();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedStation, setSelectedStation] = useState<any>(null);
 
-  // Filter stations based on search
   const filteredStations =
     data?.stations?.filter((station: any) =>
       station.name.toLowerCase().includes(searchQuery.toLowerCase()),
     ) || [];
-
-  // Handle station click
-  const handleStationClick = (station: any) => {
-    setSelectedStation({
-      ...station,
-      lines: ["BART", "MUNI", "Caltrain"],
-      nextArrivals: ["2 min", "5 min", "8 min"],
-    });
-  };
 
   return (
     <main className="min-h-screen bg-black text-white p-6 md:p-12 transition-colors">
@@ -101,7 +89,6 @@ export default function Home() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8"
         >
-          {/* Route Status */}
           <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
             <h3 className="text-lg font-semibold mb-4">Route Status</h3>
             <div className="space-y-3">
@@ -127,22 +114,20 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Busiest Stations */}
           <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
             <h3 className="text-lg font-semibold mb-4">Busiest Stations</h3>
             <div className="space-y-3">
               {filteredStations.length > 0 ? (
                 filteredStations.map((station: any) => (
-                  <button
+                  <div
                     key={station.name}
-                    onClick={() => handleStationClick(station)}
-                    className="w-full flex items-center justify-between hover:bg-white/5 p-2 rounded-lg transition-colors"
+                    className="flex items-center justify-between"
                   >
                     <span className="text-white">{station.name}</span>
                     <span className="text-sm text-zinc-400">
                       {station.ridership} riders
                     </span>
-                  </button>
+                  </div>
                 ))
               ) : (
                 <p className="text-zinc-400 text-sm">No stations found</p>
@@ -151,21 +136,14 @@ export default function Home() {
           </div>
         </motion.div>
 
-        {/* Footer */}
         <footer className="mt-16 pt-6 border-t border-white/5 text-center text-sm text-zinc-500">
           Built with Next.js · Data refreshes every 30 seconds · Data simulated
           for demonstration
           <div className="mt-2 text-xs text-zinc-600">
-            Click any station for details · Dark/Light mode supported
+            Search stations · Dark/Light mode supported
           </div>
         </footer>
       </div>
-
-      {/* Station Detail Modal */}
-      <StationDetail
-        station={selectedStation}
-        onClose={() => setSelectedStation(null)}
-      />
     </main>
   );
 }

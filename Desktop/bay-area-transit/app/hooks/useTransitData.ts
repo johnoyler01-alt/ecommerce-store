@@ -1,10 +1,8 @@
 "use client";
 
 import useSWR from "swr";
-import { useState, useEffect } from "react";
 
 const fetcher = () => {
-  // Simulated API call
   return {
     status: "Operational",
     trains: Math.floor(140 + Math.random() * 20),
@@ -55,7 +53,7 @@ const fetcher = () => {
 
 export function useTransitData() {
   const { data, error, mutate } = useSWR("transit-data", fetcher, {
-    refreshInterval: 30000, // Update every 30 seconds
+    refreshInterval: 30000,
     fallbackData: {
       status: "Operational",
       trains: 142,

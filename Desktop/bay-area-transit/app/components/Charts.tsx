@@ -16,7 +16,6 @@ import {
   Cell,
 } from "recharts";
 
-// Data for ridership trends (last 7 days)
 const ridershipData = [
   { day: "Mon", riders: 820000 },
   { day: "Tue", riders: 850000 },
@@ -27,7 +26,6 @@ const ridershipData = [
   { day: "Sun", riders: 650000 },
 ];
 
-// Data for delays by route
 const delayData = [
   { route: "MUNI", delays: 12 },
   { route: "BART", delays: 5 },
@@ -36,7 +34,6 @@ const delayData = [
   { route: "AC Transit", delays: 8 },
 ];
 
-// Data for mode share (percentage of riders)
 const modeShareData = [
   { name: "BART", value: 45 },
   { name: "MUNI", value: 30 },
@@ -55,7 +52,6 @@ export function Charts() {
       transition={{ duration: 0.6 }}
       className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8"
     >
-      {/* Ridership Trend - Line Chart */}
       <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
         <h3 className="text-lg font-semibold text-white mb-4">
           Ridership Trend
@@ -87,7 +83,6 @@ export function Charts() {
         </div>
       </div>
 
-      {/* Delays by Route - Bar Chart */}
       <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
         <h3 className="text-lg font-semibold text-white mb-4">
           Delays by Route
@@ -119,7 +114,6 @@ export function Charts() {
         </div>
       </div>
 
-      {/* Mode Share - Pie Chart */}
       <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 lg:col-span-2">
         <h3 className="text-lg font-semibold text-white mb-4">Mode Share</h3>
         <p className="text-sm text-zinc-400 mb-4">
