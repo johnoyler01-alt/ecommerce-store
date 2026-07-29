@@ -1,0 +1,81 @@
+export const products = [
+  {
+    id: 1,
+    name: "Premium Wireless Headphones",
+    price: 249.99,
+    description:
+      "Noise-cancelling, 40-hour battery life, premium sound quality.",
+    category: "Electronics",
+    categoryEmoji: "💻",
+    image:
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop",
+    rating: 4.8,
+    reviews: 342,
+    inStock: true,
+  },
+  {
+    id: 2,
+    name: "Minimalist Leather Backpack",
+    price: 89.99,
+    description: "Handcrafted, full-grain leather, fits 15-inch laptop.",
+    category: "Accessories",
+    categoryEmoji: "👝",
+    image:
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop",
+    rating: 4.6,
+    reviews: 218,
+    inStock: true,
+  },
+  {
+    id: 3,
+    name: "Smart Fitness Tracker",
+    price: 149.99,
+    description: "Heart rate monitor, GPS, sleep tracking, waterproof.",
+    category: "Electronics",
+    categoryEmoji: "⌚",
+    image:
+      "https://images.unsplash.com/photo-1576243345690-4e4b79b63288?w=400&h=400&fit=crop",
+    rating: 4.4,
+    reviews: 527,
+    inStock: false,
+  },
+  {
+    id: 4,
+    name: "Ceramic Coffee Mug Set",
+    price: 34.99,
+    description: "Set of 4, handmade ceramic, dishwasher safe.",
+    category: "Home",
+    categoryEmoji: "☕",
+    image:
+      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&h=400&fit=crop",
+    rating: 4.9,
+    reviews: 89,
+    inStock: true,
+  },
+  {
+    id: 5,
+    name: "Wireless Charging Pad",
+    price: 39.99,
+    description: "Qi-compatible, fast charging, sleek design.",
+    category: "Electronics",
+    categoryEmoji: "🔋",
+    image:
+      "https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?w=400&h=400&fit=crop",
+    rating: 4.2,
+    reviews: 156,
+    inStock: true,
+  },
+  {
+    id: 6,
+    name: "Organic Cotton T-Shirt",
+    price: 29.99,
+    description: "100% organic cotton, ethically sourced, unisex fit.",
+    category: "Clothing",
+    categoryEmoji: "👕",
+    image:
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop",
+    rating: 4.7,
+    reviews: 403,
+    inStock: true,
+  },
+];
